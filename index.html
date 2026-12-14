@@ -34,6 +34,15 @@ header .u{font-size:12px;color:var(--sub);margin-top:2px;font-variant-numeric:ta
 .grid button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #fff,0 0 0 2px var(--accr),0 0 3px 2px var(--accg)}
 .grid button:focus-visible,.seg button:focus-visible,.chips button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 .md{display:inline-block;margin:0 -.08em}
+.grid.both button:nth-child(9),.grid.both button:nth-child(10),.grid.both button:nth-child(11),.grid.both button:nth-child(12){margin-top:5px}
+.allrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:3px}
+.allrow button{font:inherit;font-size:clamp(11px,3.1vw,13px);font-weight:700;letter-spacing:-0.03em;white-space:nowrap;color:#fff;border:0;border-radius:12px 12px 5px 5px;padding:5px 0 4px;min-height:28px;line-height:1.2;cursor:pointer;background:linear-gradient(180deg,#D8C58A 0%,#D8C58A 45%,#E5D8AF 100%);text-shadow:0 0 2px #8C805A,0 0 1px #8C805A,0 1px 1px #8C805A}
+.allrow button[data-a="*0"]{background:linear-gradient(180deg,#9A8FD6 0%,#9A8FD6 45%,#B9B1E3 100%);text-shadow:0 0 2px #5F5885,0 0 1px #5F5885,0 1px 1px #5F5885}
+.allrow button[data-a="*1"]{background:linear-gradient(180deg,#E57A88 0%,#E57A88 45%,#EEA3AC 100%);text-shadow:0 0 2px #8A4049,0 0 1px #8A4049,0 1px 1px #8A4049}
+.allrow button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #fff,0 0 0 2px #C9B06A,0 0 3px 2px #C9B06AB3}
+.allrow button[data-a="*0"][aria-pressed=true]{box-shadow:inset 0 0 0 1px #fff,0 0 0 2px #8678CC,0 0 3px 2px #8678CCB3}
+.allrow button[data-a="*1"][aria-pressed=true]{box-shadow:inset 0 0 0 1px #fff,0 0 0 2px #D9616F,0 0 3px 2px #D9616FB3}
+.allrow button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 .dot{border-top:2px dotted var(--gold);opacity:.7;margin:6px 4px}
 </style>
 <div class="seg" id="seg">
@@ -41,6 +50,11 @@ header .u{font-size:12px;color:var(--sub);margin-top:2px;font-variant-numeric:ta
 <button type="button" data-d="1" aria-pressed="false">20日 Prism Stage</button>
 </div>
 <div class="grid" id="grid"></div>
+<div class="allrow" id="allrow">
+<button type="button" data-a="*0" aria-pressed="false">Iris Stage 全員</button>
+<button type="button" data-a="*1" aria-pressed="false">Prism Stage 全員</button>
+<button type="button" data-a="*all" aria-pressed="false">両日 全員</button>
+</div>
 <div class="dot"></div>
 
 <style>
@@ -78,11 +92,12 @@ footer p{margin:0 0 4px}
 
 <script>
 {
-const UPDATED="2026-12-14T20:08:00+09:00";
+const UPDATED="2026-12-14T21:15:00+09:00";
 const HEX=["#EF8983","#F5AC72","#FCD964","#80CBC1","#64C9E4","#6894CB","#DAC3FD","#F3B1CD"];
 const DAYS=[["石神のぞみ","ラトナ・プティ","立伝都々","月ノ美兎","栞葉るり","山神カルタ","倉持めると","夜見れな"],["早乙女ベリー","雲母たまこ","司賀りこ","五十嵐梨花","リゼ・ヘルエスタ","天宮こころ","七瀬すず菜","鈴原るる"]];
 const ALL=DAYS.flat();
 const ADS=[
+{"at": "2026-12-14T21:03", "kind": "のぼり", "account": "小麦粉", "kana": "こむぎこ", "xid": "choco_hapiness", "area": "インテックス大阪", "place": "インテックス大阪", "url": "https://x.com/choco_hapiness/status/2132446370951057645", "members": ["早乙女ベリー"], "period": "12/20"},
 {"at": "2026-12-14T19:00", "kind": "のぼり", "account": "倉持めるとちゃん応援企画", "kana": "くらもちめるとちゃんおうえんきかく", "xid": "meruto_koukoku", "area": "インテックス大阪", "place": "インテックス大阪", "url": "https://x.com/meruto_koukoku/status/2132415313639838094", "members": ["倉持めると"], "period": "12/19"},
 {"at": "2026-12-14T18:30", "kind": "のぼり", "account": "ルナ", "kana": "るな", "xid": "yo_u_luna", "area": "インテックス大阪", "place": "インテックス大阪", "url": "https://x.com/yo_u_luna/status/2132407794104217697", "members": ["月ノ美兎"], "period": "12/19"},
 {"at": "2026-12-14T18:23", "kind": "のぼり", "account": "石神のぞみを応援し隊", "kana": "いしがみのぞみをおうえんしたい", "xid": "Welcome_Nozomi_", "area": "インテックス大阪", "place": "インテックス大阪", "url": "https://x.com/Welcome_Nozomi_/status/2132406103116026260", "members": ["石神のぞみ", "倉持めると"], "period": "12/19"},
@@ -184,18 +199,20 @@ const tint=h=>{const n=parseInt(h.slice(1),16);return"#"+[n>>16,n>>8&255,n&255].
 function setAcc(){const h=colorOf[st.sel],r=document.documentElement.style;r.setProperty("--acc",h);r.setProperty("--accd",mix(h,.45));r.setProperty("--acct",tint(h));r.setProperty("--accsh",sh(h));r.setProperty("--accl",lite(h));r.setProperty("--acca",h+"B3");const[H,S,L]=toHsl(h);const g=toHex(H,Math.min(1,S+.08),Math.max(.3,L-.06));r.setProperty("--accr",g);r.setProperty("--accg",g+"B3")}
 const nm=n=>esc(n).replace(/・/g,'<span class="md">・</span>');
 function fit(){grid.querySelectorAll("button").forEach(b=>{b.style.fontSize="";const t=b.querySelector(".nw");if(!t)return;let f=parseFloat(getComputedStyle(b).fontSize);while(t.getBoundingClientRect().width>b.clientWidth-6&&f>9){f-=.25;b.style.fontSize=f+"px"}})}
-const colorOf={};DAYS.forEach(d=>d.forEach((n,i)=>colorOf[n]=HEX[i]));
+const colorOf={"*0":"#9A8FD6","*1":"#E57A88","*all":"#D8C58A"};DAYS.forEach(d=>d.forEach((n,i)=>colorOf[n]=HEX[i]));
+const GROUP={"*0":DAYS[0],"*1":DAYS[1],"*all":ALL};
 let st={day:0,sel:DAYS[0][3],loc:"すべて"};
 const KINDS=[["すべて","すべて"],["のぼり","のぼり"],["広告","駅広告"]];let kind="すべて";
-try{const s=JSON.parse(localStorage.getItem("ouen-st"));if(s&&DAYS[s.day]&&DAYS[s.day].includes(s.sel))st={day:s.day,sel:s.sel,loc:"すべて"}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem("ouen-st"));if(s&&DAYS[s.day]&&(DAYS[s.day].includes(s.sel)||GROUP[s.sel]))st={day:s.day,sel:s.sel,loc:"すべて"}}catch(e){}
 const save=()=>{try{localStorage.setItem("ouen-st",JSON.stringify({day:st.day,sel:st.sel}))}catch(e){}};
 const u=new Date(UPDATED);
 document.getElementById("upd").textContent=`最終更新 ${u.getFullYear()}/${u.getMonth()+1}/${u.getDate()} ${String(u.getHours()).padStart(2,"0")}:${String(u.getMinutes()).padStart(2,"0")}`;
-const seg=document.getElementById("seg"),grid=document.getElementById("grid"),chips=document.getElementById("chips"),kinds=document.getElementById("kinds"),list=document.getElementById("list");
-function drawSeg(){seg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.d===st.day)))}
-function drawGrid(){grid.innerHTML=DAYS[st.day].map((n,i)=>{const h=HEX[i];return`<button type="button" data-n="${esc(n)}" aria-pressed="${n===st.sel}" style="background:linear-gradient(180deg,${h} 0%,${h} 45%,${lite(h)} 100%);text-shadow:${sh(h)}"><span class="nw">${nm(n)}</span></button>`}).join("")}
+const seg=document.getElementById("seg"),grid=document.getElementById("grid"),chips=document.getElementById("chips"),kinds=document.getElementById("kinds"),allrow=document.getElementById("allrow"),list=document.getElementById("list");
+function drawSeg(){seg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(st.sel==="*all"||+b.dataset.d===st.day)))}
+function drawGrid(){const both=st.sel==="*all";grid.classList.toggle("both",both);grid.innerHTML=(both?ALL:DAYS[st.day]).map((n,j)=>{const i=j%8;const h=HEX[i];return`<button type="button" data-n="${esc(n)}" aria-pressed="${n===st.sel}" style="background:linear-gradient(180deg,${h} 0%,${h} 45%,${lite(h)} 100%);text-shadow:${sh(h)}"><span class="nw">${nm(n)}</span></button>`}).join("")}
 const coll=new Intl.Collator("ja");
-function forSel(){return ADS.filter(a=>a.members.includes(st.sel))}
+function forSel(){const g=GROUP[st.sel];return g?ADS.filter(a=>a.members.some(n=>g.includes(n))):ADS.filter(a=>a.members.includes(st.sel))}
+function drawAll(){allrow.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.a===st.sel)))}
 function drawKinds(){const ads=forSel();kinds.innerHTML=KINDS.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===kind}">${l}<span class="n">${k==="すべて"?ads.length:ads.filter(a=>a.kind===k).length}</span></button>`).join("")}
 function mine(){return forSel().filter(a=>kind==="すべて"||a.kind===kind).sort((a,b)=>b.at.localeCompare(a.at))}
 function drawChips(){const ads=mine();const locs=[...new Set(ads.map(a=>a.area))];if(st.loc!=="すべて"&&!locs.includes(st.loc))st.loc="すべて";
@@ -206,10 +223,11 @@ return m.map(n=>{const h=colorOf[n]||"#D8C58A";return`<span style="background:${
 function drawList(){const ads=mine().filter(a=>st.loc==="すべて"||a.area===st.loc);
 if(!ads.length){list.innerHTML=`<div class="empty">まだ登録された広告はありません</div>`;return}
 list.innerHTML=ads.map(a=>`<article class="card"><div class="body"><div class="title">${esc(a.account)} 様${a.xid?`<span class="xid">@${esc(a.xid)}</span>`:""}</div><div class="place">${esc(a.place)}${a.period?`<span class="per">${esc(a.period)}</span>`:""}</div><div class="tags">${tags(a.members)}</div><div class="links"><span class="kd">${a.kind==="広告"?"駅広告":esc(a.kind)}</span><a href="${esc(a.url)}" target="_blank" rel="noopener">Xを表示</a><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.place)}" target="_blank" rel="noopener">地図を表示</a></div></div></article>`).join("")}
-function all(){setAcc();drawSeg();drawGrid();fit();drawKinds();drawChips();drawList()}
-seg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.day=+b.dataset.d;if(!DAYS[st.day].includes(st.sel))st.sel=DAYS[st.day][0];st.loc="すべて";save();all()});
-grid.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.sel=b.dataset.n;st.loc="すべて";save();all()});
+function all(){setAcc();drawSeg();drawGrid();drawAll();fit();drawKinds();drawChips();drawList()}
+seg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.day=+b.dataset.d;if(st.sel==="*0"||st.sel==="*1"||st.sel==="*all")st.sel="*"+st.day;else if(!GROUP[st.sel]&&!DAYS[st.day].includes(st.sel))st.sel=DAYS[st.day][0];st.loc="すべて";save();all()});
+grid.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.sel=b.dataset.n;st.day=DAYS[0].includes(st.sel)?0:1;st.loc="すべて";save();all()});
 kinds.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;kind=b.dataset.k;drawKinds();drawChips();drawList()});
+allrow.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.sel=b.dataset.a;if(st.sel!=="*all")st.day=+st.sel.slice(1);st.loc="すべて";save();all()});
 chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.loc=b.dataset.l;drawChips();drawList()});
 all();
 try{document.fonts.ready.then(fit)}catch(e){}
