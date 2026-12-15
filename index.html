@@ -104,7 +104,7 @@ footer p{margin:0 0 4px}
 <div class="chips" id="marks"></div>
 </div>
 <div id="list"></div>
-<footer><p>✦</p><p>このページは、ファン有志による応援のぼり・応援広告の告知ポストを個人がまとめた非公式ページです。ANYCOLOR株式会社、にじさんじ、出演ライバー、各企画者とは関係ありません。</p><p>お気に入りと「見た」の記録は、お使いの端末内にのみ保存され、送信されません。</p></footer>
+<footer><p>✦</p><p>このページは、ファン有志による応援のぼり・応援広告の告知ポストを個人がまとめた非公式ページです。ANYCOLOR株式会社、にじさんじ、出演ライバー、各企画者とは関係ありません。</p></footer>
 </main>
 
 <script src="data.js"></script>
@@ -161,7 +161,7 @@ marksEl.innerHTML=[["fav","★ お気に入り",flt.fav,n(a=>mk.fav[key(a)])],["
 function drawFold(cnt){const p=[];if(kind!=="すべて")p.push(kind==="広告"?"駅広告":kind);if(st.loc!=="すべて")p.push(st.loc);if(flt.fav)p.push("★");if(flt.see==="yet")p.push("まだ見てない");if(flt.see==="done")p.push("見た");
 fbody.hidden=!open;fh.setAttribute("aria-expanded",String(open));document.getElementById("fa").textContent=open?"▲":"▼";document.getElementById("fs").textContent=p.length?p.join("・"):"なし";document.getElementById("fc").textContent=cnt+"件";fx.hidden=!p.length}
 function drawList(){const base=mine().filter(a=>st.loc==="すべて"||a.area===st.loc);curBase=base;drawMarks(base);const ads=base.filter(pass);drawFold(ads.length);
-if(!ads.length){list.innerHTML=`<div class="empty">${!st.sel.length?"演者を選んでください":base.length?"条件に合う広告はありません":"まだ登録された広告はありません"}</div>`;return}
+if(!ads.length){list.innerHTML=`<div class="empty">${!st.sel.length?"出演ライバーを選んでください":base.length?"条件に合う広告はありません":"まだ登録された広告はありません"}</div>`;return}
 list.innerHTML=ads.map(a=>`<article class="card${mk.seen[key(a)]?" seen":""}" data-key="${esc(key(a))}"><div class="body"><div class="title">${esc(a.account)} 様${a.xid?`<span class="xid">@${esc(a.xid)}</span>`:""}</div><div class="place">${esc(a.place)}${a.period?`<span class="per">${esc(a.period)}</span>`:""}</div><div class="tags">${tags(a.members)}</div><div class="links"><span class="kd">${a.kind==="広告"?"駅広告":esc(a.kind)}</span><span class="mk"><button type="button" class="fv" data-t="fav" aria-label="お気に入り" aria-pressed="${!!mk.fav[key(a)]}">${mk.fav[key(a)]?"★":"☆"}</button><button type="button" data-t="seen" aria-pressed="${!!mk.seen[key(a)]}">${mk.seen[key(a)]?"✓見た":"見た"}</button></span><a href="${esc(a.url)}" target="_blank" rel="noopener">Xを表示</a><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.place)}" target="_blank" rel="noopener">地図を表示</a></div></div></article>`).join("")}
 function all(){setAcc();drawGrid();drawAll();fit();drawKinds();drawChips();drawList()}
 
