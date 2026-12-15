@@ -154,7 +154,7 @@ function mine(){return forSel().filter(a=>kind==="すべて"||a.kind===kind).sor
 function drawChips(){const ads=mine();const locs=[...new Set(ads.map(a=>a.area))];if(st.loc!=="すべて"&&!locs.includes(st.loc))st.loc="すべて";
 chips.innerHTML=["すべて",...locs].map(l=>`<button type="button" data-l="${esc(l)}" aria-pressed="${l===st.loc}">${esc(l)}<span class="n">${l==="すべて"?ads.length:ads.filter(a=>a.area===l).length}</span></button>`).join("")}
 function tags(m){if(m.length===ALL.length)return`<span style="background:#D8C58A;text-shadow:${sh("#D8C58A")};box-shadow:0 0 4px 1px #D8C58AB3">全員</span>`;
-for(const d of DAYS){if(m.length===d.length&&d.every(n=>m.includes(n)))return`<span style="background:#D8C58A;text-shadow:${sh("#D8C58A")};box-shadow:0 0 4px 1px #D8C58AB3">${DAYS.indexOf(d)===0?"19日":"20日"}全員</span>`}
+for(const d of DAYS){if(m.length===d.length&&d.every(n=>m.includes(n)))return`<span style="background:#D8C58A;text-shadow:${sh("#D8C58A")};box-shadow:0 0 4px 1px #D8C58AB3">${DAYS.indexOf(d)===0?"Iris Stage":"Prism Stage"}全員</span>`}
 return m.map(n=>{const h=colorOf[n]||"#D8C58A";return`<span style="background:${h};text-shadow:${sh(h)};box-shadow:0 0 4px 1px ${h}B3">${nm(n)}</span>`}).join("")}
 function drawMarks(base){const n=f=>base.filter(f).length;
 marksEl.innerHTML=[["fav","★ お気に入り",flt.fav,n(a=>mk.fav[key(a)])],["yet","まだ見てない",flt.see==="yet",n(a=>!mk.seen[key(a)])],["done","見た",flt.see==="done",n(a=>mk.seen[key(a)])]].map(([k,l,on,c])=>`<button type="button" data-m="${k}" aria-pressed="${on}">${l}<span class="n">${c}</span></button>`).join("")}
