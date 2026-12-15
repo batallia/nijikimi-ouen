@@ -26,15 +26,14 @@ header .u{font-size:12px;color:var(--sub);margin-top:2px;font-variant-numeric:ta
 <header><h1>にじきみ応援広告まとめ</h1><div class="u" id="upd"></div></header>
 
 <style>
-.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--chip);border:1px solid var(--gold);border-radius:16px;padding:2px;gap:2px;margin-bottom:10px}
-.seg button{display:flex;align-items:center;justify-content:center;font:inherit;font-size:13px;font-weight:700;line-height:1.3;border:0;background:#ECE8EA;color:#968D91;padding:3px 0;border-radius:14px;cursor:pointer;min-height:28px}
-.seg button[aria-pressed=true]{background:linear-gradient(180deg,var(--acc) 0%,var(--acc) 45%,var(--accl) 100%);color:#fff;text-shadow:var(--accsh)}
+
+.dh{grid-column:1/-1;font-size:12px;font-weight:700;line-height:1.3;padding:1px 2px 0;color:#8678CC}
+.dh.d1{color:#D9616F;margin-top:2px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:3px}
 .grid button{font:inherit;font-size:clamp(11px,3.1vw,13px);font-weight:700;letter-spacing:-0.03em;white-space:nowrap;color:#fff;border:0;border-radius:12px 12px 5px 5px;padding:5px 0 4px;min-height:28px;line-height:1.2;cursor:pointer;overflow:visible}
 .grid button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #fff,0 0 0 2px var(--accr),0 0 3px 2px var(--accg)}
-.grid button:focus-visible,.seg button:focus-visible,.chips button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.grid button:focus-visible,.chips button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 .md{display:inline-block;margin:0 -.08em}
-.grid.both button:nth-child(9),.grid.both button:nth-child(10),.grid.both button:nth-child(11),.grid.both button:nth-child(12){margin-top:5px}
 .allrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:3px}
 .allrow button{font:inherit;font-size:clamp(11px,3.1vw,13px);font-weight:700;letter-spacing:-0.03em;white-space:nowrap;color:#fff;border:0;border-radius:12px 12px 5px 5px;padding:5px 0 4px;min-height:28px;line-height:1.2;cursor:pointer;background:linear-gradient(180deg,#D8C58A 0%,#D8C58A 45%,#E5D8AF 100%);text-shadow:0 0 2px #8C805A,0 0 1px #8C805A,0 1px 1px #8C805A}
 .allrow button[data-a="*0"]{background:linear-gradient(180deg,#9A8FD6 0%,#9A8FD6 45%,#B9B1E3 100%);text-shadow:0 0 2px #5F5885,0 0 1px #5F5885,0 1px 1px #5F5885}
@@ -45,10 +44,6 @@ header .u{font-size:12px;color:var(--sub);margin-top:2px;font-variant-numeric:ta
 .allrow button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 .dot{border-top:2px dotted var(--gold);opacity:.7;margin:6px 4px}
 </style>
-<div class="seg" id="seg">
-<button type="button" data-d="0" aria-pressed="true">19日 Iris Stage</button>
-<button type="button" data-d="1" aria-pressed="false">20日 Prism Stage</button>
-</div>
 <div class="grid" id="grid"></div>
 <div class="allrow" id="allrow">
 <button type="button" data-a="*0" aria-pressed="false">Iris Stage 全員</button>
@@ -128,15 +123,17 @@ const toHsl=h=>{const n=parseInt(h.slice(1),16);let r=(n>>16)/255,g=(n>>8&255)/2
 const toHex=(H,S,L)=>{const f=k=>{const a=S*Math.min(L,1-L),kk=(k+H/30)%12;return L-a*Math.max(-1,Math.min(kk-3,9-kk,1))};return'#'+[f(0),f(8),f(4)].map(x=>Math.round(x*255).toString(16).padStart(2,'0')).join('')};
 const sh=h=>{const d=mix(h,.35);return`0 0 2px ${d},0 0 1px ${d},0 1px 1px ${d}`};
 const tint=h=>{const n=parseInt(h.slice(1),16);return"#"+[n>>16,n>>8&255,n&255].map(x=>Math.round(x+(255-x)*.7).toString(16).padStart(2,"0")).join("")};
-function setAcc(){const h=colorOf[st.sel],r=document.documentElement.style;r.setProperty("--acc",h);r.setProperty("--accd",mix(h,.45));r.setProperty("--acct",tint(h));r.setProperty("--accsh",sh(h));r.setProperty("--accl",lite(h));r.setProperty("--acca",h+"B3");const[H,S,L]=toHsl(h);const g=toHex(H,Math.min(1,S+.08),Math.max(.3,L-.06));r.setProperty("--accr",g);r.setProperty("--accg",g+"B3")}
+function setAcc(){const h=accColor(),r=document.documentElement.style;r.setProperty("--acc",h);r.setProperty("--accd",mix(h,.45));r.setProperty("--acct",tint(h));r.setProperty("--accsh",sh(h));r.setProperty("--accl",lite(h));r.setProperty("--acca",h+"B3");const[H,S,L]=toHsl(h);const g=toHex(H,Math.min(1,S+.08),Math.max(.3,L-.06));r.setProperty("--accr",g);r.setProperty("--accg",g+"B3")}
 const nm=n=>esc(n).replace(/・/g,'<span class="md">・</span>');
 function fit(){grid.querySelectorAll("button").forEach(b=>{b.style.fontSize="";const t=b.querySelector(".nw");if(!t)return;let f=parseFloat(getComputedStyle(b).fontSize);while(t.getBoundingClientRect().width>b.clientWidth-6&&f>9){f-=.25;b.style.fontSize=f+"px"}})}
 const colorOf={"*0":"#9A8FD6","*1":"#E57A88","*all":"#D8C58A"};DAYS.forEach(d=>d.forEach((n,i)=>colorOf[n]=HEX[i]));
 const GROUP={"*0":DAYS[0],"*1":DAYS[1],"*all":ALL};
-let st={day:0,sel:DAYS[0][3],loc:"すべて"};
+const same=(a,b)=>a.length===b.length&&b.every(n=>a.includes(n));
+function accColor(){const v=st.sel;if(v.length===1)return colorOf[v[0]];if(!v.length)return"#D8C58A";if(v.every(n=>DAYS[0].includes(n)))return colorOf["*0"];if(v.every(n=>DAYS[1].includes(n)))return colorOf["*1"];return colorOf["*all"]}
+let st={sel:ALL.slice(),loc:"すべて"};
 const KINDS=[["すべて","すべて"],["のぼり","のぼり"],["広告","駅広告"]];let kind="すべて";
-try{const s=JSON.parse(localStorage.getItem("ouen-st"));if(s&&DAYS[s.day]&&(DAYS[s.day].includes(s.sel)||GROUP[s.sel]))st={day:s.day,sel:s.sel,loc:"すべて"}}catch(e){}
-const save=()=>{try{localStorage.setItem("ouen-st",JSON.stringify({day:st.day,sel:st.sel}))}catch(e){}};
+try{const s=JSON.parse(localStorage.getItem("ouen-st"));if(s){let v=Array.isArray(s.sel)?s.sel:GROUP[s.sel]?GROUP[s.sel]:ALL.includes(s.sel)?[s.sel]:null;if(v)st.sel=ALL.filter(n=>v.includes(n))}}catch(e){}
+const save=()=>{try{localStorage.setItem("ouen-st",JSON.stringify({sel:st.sel}))}catch(e){}};
 let mk={fav:{},seen:{}},flt={fav:false,see:""};
 try{const m=JSON.parse(localStorage.getItem("ouen-mark"));if(m&&m.fav&&m.seen)mk=m}catch(e){}
 const keep=()=>{try{localStorage.setItem("ouen-mark",JSON.stringify(mk))}catch(e){}};
@@ -146,12 +143,12 @@ let curBase=[];
 const pass=a=>(!flt.fav||mk.fav[key(a)])&&(flt.see!=="yet"||!mk.seen[key(a)])&&(flt.see!=="done"||mk.seen[key(a)]);
 const u=new Date(typeof UPDATED!=="undefined"?UPDATED+"+09:00":NaN);
 if(!isNaN(u))document.getElementById("upd").textContent=`最終更新 ${u.getFullYear()}/${u.getMonth()+1}/${u.getDate()} ${String(u.getHours()).padStart(2,"0")}:${String(u.getMinutes()).padStart(2,"0")}`;
-const seg=document.getElementById("seg"),grid=document.getElementById("grid"),chips=document.getElementById("chips"),kinds=document.getElementById("kinds"),allrow=document.getElementById("allrow"),list=document.getElementById("list"),marksEl=document.getElementById("marks"),fh=document.getElementById("fh"),fx=document.getElementById("fx"),fbody=document.getElementById("fbody");
-function drawSeg(){seg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(st.sel==="*all"||+b.dataset.d===st.day)))}
-function drawGrid(){const both=st.sel==="*all";grid.classList.toggle("both",both);grid.innerHTML=(both?ALL:DAYS[st.day]).map((n,j)=>{const i=j%8;const h=HEX[i];return`<button type="button" data-n="${esc(n)}" aria-pressed="${n===st.sel}" style="background:linear-gradient(180deg,${h} 0%,${h} 45%,${lite(h)} 100%);text-shadow:${sh(h)}"><span class="nw">${nm(n)}</span></button>`}).join("")}
+const grid=document.getElementById("grid"),chips=document.getElementById("chips"),kinds=document.getElementById("kinds"),allrow=document.getElementById("allrow"),list=document.getElementById("list"),marksEl=document.getElementById("marks"),fh=document.getElementById("fh"),fx=document.getElementById("fx"),fbody=document.getElementById("fbody");
+
+function drawGrid(){const t=(n,i)=>{const h=HEX[i];return`<button type="button" data-n="${esc(n)}" aria-pressed="${st.sel.includes(n)}" style="background:linear-gradient(180deg,${h} 0%,${h} 45%,${lite(h)} 100%);text-shadow:${sh(h)}"><span class="nw">${nm(n)}</span></button>`};grid.innerHTML=`<div class="dh">19日 Iris Stage</div>`+DAYS[0].map(t).join("")+`<div class="dh d1">20日 Prism Stage</div>`+DAYS[1].map(t).join("")}
 const coll=new Intl.Collator("ja");
-function forSel(){const g=GROUP[st.sel];return g?ADS.filter(a=>a.members.some(n=>g.includes(n))):ADS.filter(a=>a.members.includes(st.sel))}
-function drawAll(){allrow.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.a===st.sel)))}
+function forSel(){return ADS.filter(a=>a.members.some(n=>st.sel.includes(n)))}
+function drawAll(){allrow.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(same(st.sel,GROUP[b.dataset.a]))))}
 function drawKinds(){const ads=forSel();kinds.innerHTML=KINDS.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===kind}">${l}<span class="n">${k==="すべて"?ads.length:ads.filter(a=>a.kind===k).length}</span></button>`).join("")}
 function mine(){return forSel().filter(a=>kind==="すべて"||a.kind===kind).sort((a,b)=>b.at.localeCompare(a.at))}
 function drawChips(){const ads=mine();const locs=[...new Set(ads.map(a=>a.area))];if(st.loc!=="すべて"&&!locs.includes(st.loc))st.loc="すべて";
@@ -164,13 +161,13 @@ marksEl.innerHTML=[["fav","★ お気に入り",flt.fav,n(a=>mk.fav[key(a)])],["
 function drawFold(cnt){const p=[];if(kind!=="すべて")p.push(kind==="広告"?"駅広告":kind);if(st.loc!=="すべて")p.push(st.loc);if(flt.fav)p.push("★");if(flt.see==="yet")p.push("まだ見てない");if(flt.see==="done")p.push("見た");
 fbody.hidden=!open;fh.setAttribute("aria-expanded",String(open));document.getElementById("fa").textContent=open?"▲":"▼";document.getElementById("fs").textContent=p.length?p.join("・"):"なし";document.getElementById("fc").textContent=cnt+"件";fx.hidden=!p.length}
 function drawList(){const base=mine().filter(a=>st.loc==="すべて"||a.area===st.loc);curBase=base;drawMarks(base);const ads=base.filter(pass);drawFold(ads.length);
-if(!ads.length){list.innerHTML=`<div class="empty">${base.length?"条件に合う広告はありません":"まだ登録された広告はありません"}</div>`;return}
+if(!ads.length){list.innerHTML=`<div class="empty">${!st.sel.length?"演者を選んでください":base.length?"条件に合う広告はありません":"まだ登録された広告はありません"}</div>`;return}
 list.innerHTML=ads.map(a=>`<article class="card${mk.seen[key(a)]?" seen":""}" data-key="${esc(key(a))}"><div class="body"><div class="title">${esc(a.account)} 様${a.xid?`<span class="xid">@${esc(a.xid)}</span>`:""}</div><div class="place">${esc(a.place)}${a.period?`<span class="per">${esc(a.period)}</span>`:""}</div><div class="tags">${tags(a.members)}</div><div class="links"><span class="kd">${a.kind==="広告"?"駅広告":esc(a.kind)}</span><span class="mk"><button type="button" class="fv" data-t="fav" aria-label="お気に入り" aria-pressed="${!!mk.fav[key(a)]}">${mk.fav[key(a)]?"★":"☆"}</button><button type="button" data-t="seen" aria-pressed="${!!mk.seen[key(a)]}">${mk.seen[key(a)]?"✓見た":"見た"}</button></span><a href="${esc(a.url)}" target="_blank" rel="noopener">Xを表示</a><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.place)}" target="_blank" rel="noopener">地図を表示</a></div></div></article>`).join("")}
-function all(){setAcc();drawSeg();drawGrid();drawAll();fit();drawKinds();drawChips();drawList()}
-seg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.day=+b.dataset.d;if(st.sel==="*0"||st.sel==="*1"||st.sel==="*all")st.sel="*"+st.day;else if(!GROUP[st.sel]&&!DAYS[st.day].includes(st.sel))st.sel=DAYS[st.day][0];st.loc="すべて";save();all()});
-grid.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.sel=b.dataset.n;st.day=DAYS[0].includes(st.sel)?0:1;st.loc="すべて";save();all()});
+function all(){setAcc();drawGrid();drawAll();fit();drawKinds();drawChips();drawList()}
+
+grid.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const n=b.dataset.n;st.sel=st.sel.includes(n)?st.sel.filter(x=>x!==n):ALL.filter(x=>x===n||st.sel.includes(x));st.loc="すべて";save();all()});
 kinds.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;kind=b.dataset.k;drawKinds();drawChips();drawList()});
-allrow.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.sel=b.dataset.a;if(st.sel!=="*all")st.day=+st.sel.slice(1);st.loc="すべて";save();all()});
+allrow.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const g=GROUP[b.dataset.a];st.sel=same(st.sel,g)?[]:g.slice();st.loc="すべて";save();all()});
 chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.loc=b.dataset.l;drawChips();drawList()});
 marksEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.m;if(k==="fav")flt.fav=!flt.fav;else flt.see=flt.see===k?"":k;drawList()});
 list.addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;const c=b.closest(".card"),k=c.dataset.key,t=b.dataset.t,m=mk[t];if(m[k])delete m[k];else m[k]=1;keep();const on=!!m[k];b.setAttribute("aria-pressed",String(on));if(t==="fav")b.textContent=on?"★":"☆";else{b.textContent=on?"✓見た":"見た";c.classList.toggle("seen",on)}drawMarks(curBase)});
