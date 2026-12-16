@@ -23,7 +23,7 @@ header{text-align:center;margin:0 0 6px}
 header h1{font-size:21px;line-height:1.3;font-weight:700;color:var(--rose);margin:0}
 header .u{font-size:12px;color:var(--sub);margin-top:2px;font-variant-numeric:tabular-nums}
 </style>
-<header><h1>にじきみ応援広告まとめ</h1><div class="u" id="upd"></div></header>
+<header><h1>にじきみ応援広告まとめ</h1><div class="u" id="upd"></div><div class="u" id="add"></div></header>
 
 <style>
 
@@ -143,6 +143,7 @@ let curBase=[];
 const pass=a=>(!flt.fav||mk.fav[key(a)])&&(flt.see!=="yet"||!mk.seen[key(a)])&&(flt.see!=="done"||mk.seen[key(a)]);
 const u=new Date(typeof UPDATED!=="undefined"?UPDATED+"+09:00":NaN);
 if(!isNaN(u))document.getElementById("upd").textContent=`最終更新 ${u.getFullYear()}/${u.getMonth()+1}/${u.getDate()} ${String(u.getHours()).padStart(2,"0")}:${String(u.getMinutes()).padStart(2,"0")}`;
+if(typeof ADDED!=="undefined")document.getElementById("add").textContent=ADDED;
 const grid=document.getElementById("grid"),chips=document.getElementById("chips"),kinds=document.getElementById("kinds"),allrow=document.getElementById("allrow"),list=document.getElementById("list"),marksEl=document.getElementById("marks"),fh=document.getElementById("fh"),fx=document.getElementById("fx"),fbody=document.getElementById("fbody");
 
 function drawGrid(){const t=(n,i)=>{const h=HEX[i];return`<button type="button" data-n="${esc(n)}" aria-pressed="${st.sel.includes(n)}" style="background:linear-gradient(180deg,${h} 0%,${h} 45%,${lite(h)} 100%);text-shadow:${sh(h)}"><span class="nw">${nm(n)}</span></button>`};grid.innerHTML=`<div class="dh">19日 Iris Stage</div>`+DAYS[0].map(t).join("")+`<div class="dh d1">20日 Prism Stage</div>`+DAYS[1].map(t).join("")}
@@ -151,7 +152,9 @@ function forSel(){return ADS.filter(a=>a.members.some(n=>st.sel.includes(n)))}
 function drawAll(){allrow.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(same(st.sel,GROUP[b.dataset.a]))))}
 function drawKinds(){const ads=forSel();kinds.innerHTML=KINDS.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===kind}">${l}<span class="n">${k==="すべて"?ads.length:ads.filter(a=>a.kind===k).length}</span></button>`).join("")}
 function mine(){return forSel().filter(a=>kind==="すべて"||a.kind===kind).sort((a,b)=>b.at.localeCompare(a.at))}
-function drawChips(){const ads=mine();const locs=[...new Set(ads.map(a=>a.area))];if(st.loc!=="すべて"&&!locs.includes(st.loc))st.loc="すべて";
+const AREAS=["インテックス大阪","梅田","新大阪","心斎橋","なんば","日本橋","本町","名古屋","秋葉原","池袋","新宿"];
+const areaRank=l=>{const i=AREAS.indexOf(l);return i<0?AREAS.length:i};
+function drawChips(){const ads=mine();const locs=[...new Set(ads.map(a=>a.area))].sort((a,b)=>areaRank(a)-areaRank(b)||coll.compare(a,b));if(st.loc!=="すべて"&&!locs.includes(st.loc))st.loc="すべて";
 chips.innerHTML=["すべて",...locs].map(l=>`<button type="button" data-l="${esc(l)}" aria-pressed="${l===st.loc}">${esc(l)}<span class="n">${l==="すべて"?ads.length:ads.filter(a=>a.area===l).length}</span></button>`).join("")}
 function tags(m){if(m.length===ALL.length)return`<span style="background:#D8C58A;text-shadow:${sh("#D8C58A")};box-shadow:0 0 4px 1px #D8C58AB3">全員</span>`;
 for(const d of DAYS){if(m.length===d.length&&d.every(n=>m.includes(n)))return`<span style="background:#D8C58A;text-shadow:${sh("#D8C58A")};box-shadow:0 0 4px 1px #D8C58AB3">${DAYS.indexOf(d)===0?"Iris Stage":"Prism Stage"}全員</span>`}
