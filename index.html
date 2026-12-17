@@ -144,6 +144,7 @@ const pass=a=>(!flt.fav||mk.fav[key(a)])&&(flt.see!=="yet"||!mk.seen[key(a)])&&(
 const u=new Date(typeof UPDATED!=="undefined"?UPDATED+"+09:00":NaN);
 if(!isNaN(u))document.getElementById("upd").textContent=`最終更新 ${u.getFullYear()}/${u.getMonth()+1}/${u.getDate()} ${String(u.getHours()).padStart(2,"0")}:${String(u.getMinutes()).padStart(2,"0")}`;
 if(typeof ADDED!=="undefined")document.getElementById("add").textContent=ADDED;
+if(typeof ADDED2!=="undefined")document.getElementById("add").textContent=ADDED2;
 const grid=document.getElementById("grid"),chips=document.getElementById("chips"),kinds=document.getElementById("kinds"),allrow=document.getElementById("allrow"),list=document.getElementById("list"),marksEl=document.getElementById("marks"),fh=document.getElementById("fh"),fx=document.getElementById("fx"),fbody=document.getElementById("fbody");
 
 function drawGrid(){const t=(n,i)=>{const h=HEX[i];return`<button type="button" data-n="${esc(n)}" aria-pressed="${st.sel.includes(n)}" style="background:linear-gradient(180deg,${h} 0%,${h} 45%,${lite(h)} 100%);text-shadow:${sh(h)}"><span class="nw">${nm(n)}</span></button>`};grid.innerHTML=`<div class="dh">19日 Iris Stage</div>`+DAYS[0].map(t).join("")+`<div class="dh d1">20日 Prism Stage</div>`+DAYS[1].map(t).join("")}
